@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thamarai S | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- CURSOR GLOW + NOISE -->
+<div class="cursor-glow"></div>
+<div class="noise"></div>
+
+<!-- NAVBAR -->
+<nav class="nav glass">
+  <h2>Thamarai</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero container">
+
+  <div class="hero-left">
+    <h1>
+      I build <span class="highlight">real-world apps</span><br/>
+      using Web & AI
+    </h1>
+    <p class="hero-desc"><span id="typing-text"></span></p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">View Work</a>
+      <a href="My resume E.pdf" class="btn glass" download>Resume</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div>
+        <h3>2+</h3>
+        <p>Projects</p>
+      </div>
+      <div>
+        <h3>98%</h3>
+        <p>Model Accuracy</p>
+      </div>
+      <div>
+        <h3>8.3</h3>
+        <p>CGPA</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="itsme.jpeg" alt="Thamarai Profile" />
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section glass container reveal">
+  <h2>About Me</h2>
+  <p>
+    I am a Computer Science Engineering student passionate about building scalable web applications 
+    and AI-powered systems. I specialize in full-stack development and enjoy transforming ideas into 
+    real-world solutions using modern technologies.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section class="section container reveal">
+  <h2>Tech Stack</h2>
+  <div class="skills">
+    <span>Python</span>
+    <span>JavaScript</span>
+    <span>React</span>
+    <span>Node.js</span>
+    <span>Express</span>
+    <span>MongoDB</span>
+    <span>TensorFlow</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section container reveal">
+  <h2>Featured Projects</h2>
+
+  <div class="grid">
+
+    <div class="card glass">
+      <h3>Student Admin Management System</h3>
+      <p>
+        Full-stack application to manage student records with authentication, 
+        document uploads, and MongoDB integration.
+      </p>
+      <div class="links">
+        <a href="#">GitHub</a>
+        <a href="#">Live</a>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <h3>Image Classification CNN</h3>
+      <p>
+        Developed a deep learning model using TensorFlow and OpenCV 
+        achieving 98% accuracy in classification tasks.
+      </p>
+      <div class="links">
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section glass container reveal">
+  <h2>Let’s Connect</h2>
+  <p><strong>Email:</strong> thamaraisiva29@gmail.com</p>
+  <p><strong>Phone:</strong> +91 6382895327</p>
+  <p>
+    <a href="https://github.com/thamaraisiva29-lgtm" target="_blank">GitHub</a> |
+    <a href="https://linkedin.com/in/thamaraisiva" target="_blank">LinkedIn</a>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer class="section container">
+  <p>© 2026 Thamarai S</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+/* CURSOR GLOW */
+const glow = document.querySelector(".cursor-glow");
+document.addEventListener("mousemove", (e) => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+/* BUTTON HOVER LIGHT */
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.addEventListener("mousemove", e => {
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty("--x", (e.clientX - rect.left) + "px");
+    btn.style.setProperty("--y", (e.clientY - rect.top) + "px");
+  });
+});
+
+/* CARD TILT EFFECT */
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `rotateX(${ -y * 6 }deg) rotateY(${ x * 6 }deg) translateY(-6px)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0)";
+  });
+});
+
+/* SCROLL REVEAL */
+const reveals = document.querySelectorAll(".reveal");
+function revealOnScroll() {
+  const h = window.innerHeight;
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < h - 100) {
+      el.classList.add("active");
+    }
+  });
+}
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+/* TYPING ANIMATION */
+const lines = [
+  "Full Stack Developer",
+  "AI / ML Engineer",
+  "Building Real-World Applications"
+];
+
+let li = 0, ci = 0, deleting = false;
+const typingEl = document.getElementById("typing-text");
+
+function typeLoop() {
+  const current = lines[li];
+  typingEl.textContent = current.slice(0, ci);
+
+  if (!deleting && ci < current.length) ci++;
+  else if (deleting && ci > 0) ci--;
+  else {
+    deleting = !deleting;
+    if (!deleting) li = (li + 1) % lines.length;
+  }
+
+  setTimeout(typeLoop, deleting ? 40 : 70);
+}
+typeLoop();
+</script>
+
+</body>
+</html>
